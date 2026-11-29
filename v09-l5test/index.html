@@ -6784,7 +6784,7 @@ function l5ShengSay(){const t0=performance.now(),me=S;
 
 {const _fin=finish;finish=function(){const r=_fin.apply(this,arguments);try{const u=lvUnlocked();const lv=(S&&S.level)|0;if(lv===4&&!u[5]){u[5]=1;store.set('levels',u);store.set('levels_new',5);} }catch(e){}return r;};}
 
-try{if(typeof LV29!=='undefined'){LV29[5]=['Shanghai'];LV29[6]=['Hong Kong'];}}catch(e){}
+try{if(typeof LV29!=='undefined'){LV29[5]=['Shanghai','上海'];LV29[6]=['Hong Kong','香港'];}}catch(e){}
 try{if(typeof LEVELS!=='undefined'&&LEVELS[4]){LEVELS[4].built=true;LEVELS[4].en='Shanghai';LEVELS[4].en1='Shanghai';LEVELS[4].enWrap=['Shanghai'];}}catch(e){}
 /* James 11-29: Bara's Canada line → Shanghai, China. L4 draft is not applied here. */
 const L5_BARA_CA=['Now we\'re in Shanghai, China!','我们来到中国上海啦！'];
@@ -6803,7 +6803,7 @@ function l56CardNames(){try{
   document.head.appendChild(s);}
  const set=function(n,en,zh){const c=document.querySelector('#lgrid .lt[data-n="'+n+'"]');if(!c)return;
   let nm=c.querySelector('.lname');if(!nm){nm=document.createElement('span');nm.className='lname';c.appendChild(nm);}
-  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="zh">'+zh+'</span></span>';
+  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="en">'+zh+'</span></span>';
   c.setAttribute('aria-label','Level '+n+' — '+en+' '+zh);};
  set(5,'Shanghai','上海');set(6,'Hong Kong','香港');
 }catch(e){}}
