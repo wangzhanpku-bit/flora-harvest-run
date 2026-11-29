@@ -7814,7 +7814,7 @@ function l6AskFinal(o,q){
    if(ov&&pp){ov.classList.add('l3x');pp.style.background='#fcf3d6';ov.scrollTop=0;window.__L6PAPER='hold-plain';return;}}}catch(e){}
   return _l4p.apply(this,arguments);};}
 
-{const _sb=sub;sub=function(t,ms){try{if(isL6()&&typeof t==='string'){
+{const _sb=sub;sub=function(t,ms){try{if(isL6()&&L6&&L6._endCut&&!L6._endGive)return;if(isL6()&&typeof t==='string'){
    if(!L6._hintCall){/* 06a/06b bookkeeping: what is on the #sub line right now */
     const now=performance.now(),def=l6IsDeferLine(t),dur=(ms==null?2400:ms);
     if(def&&l6HintOnScreen()&&!l6CardUp()){L6._defer={t:t,ms:dur,at:now};return;}/* never cover a first-hint with a post-quiz/combo line */
@@ -8090,7 +8090,9 @@ function l6EndCamStep(){
 function l6FinishCutscene(done){
  if(!(typeof isL6==='function'&&isL6())){if(typeof done==='function')done();return;}
  if(L6._endCut){if(typeof done==='function')done();return;}
- L6._endCut=1;
+ L6._endCut=1;L6._endGive=0;
+ /* 创意张 11-29: clear the Peak section banner and any pending #sub timer at the start of the camera push so 「The Peak! / 太平山！」 cannot cover the skyline or moon during the push or fade. Give subtitle stays delayed until the 0.55s fade completes, noAv, on the stone. */
+ try{const se=document.getElementById('sub');if(se){se.style.display='none';se.style.opacity='';se.classList.remove('l6EndSub','l6EndSubFade','noAv');se.innerHTML='';}if(typeof sub==='function')clearTimeout(sub.t);L6._defer=null;L6._hint=null;L6._line=null;}catch(e){}
  l6HideEndBillboard();
  const el=l6EnsureEndStill();
  try{
@@ -8112,6 +8114,7 @@ function l6FinishCutscene(done){
   const fadeMs=L6.END_FADE_MS||550;
   setTimeout(function(){
    try{
+    L6._endGive=1;
     const se=document.getElementById('sub');if(se){se.classList.add('l6EndSub','noAv');se.classList.remove('l6EndSubFade');se.style.opacity='1';}
     sub(bi(L6_GIVE.en,L6_GIVE.zh),hold+1200,{noAv:1});
    }catch(e){}
