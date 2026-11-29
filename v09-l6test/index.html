@@ -6749,7 +6749,7 @@ function l5Paper(){return (typeof TEX!=='undefined')&&(TEX.letter_dad_l5_duanwu_
 
 {const _fin=finish;finish=function(){const r=_fin.apply(this,arguments);try{const u=lvUnlocked();const lv=(S&&S.level)|0;if(lv===4&&!u[5]){u[5]=1;store.set('levels',u);store.set('levels_new',5);} }catch(e){}return r;};}
 
-try{if(typeof LV29!=='undefined')LV29[5]=['Shanghai'];}catch(e){}
+try{if(typeof LV29!=='undefined')LV29[5]=['Shanghai','上海'];}catch(e){}
 try{if(typeof LEVELS!=='undefined'&&LEVELS[4]){LEVELS[4].built=true;LEVELS[4].en='Shanghai';LEVELS[4].en1='Shanghai';LEVELS[4].enWrap=['Shanghai'];}}catch(e){}
 /* James 11-29: Bara's Canada line → Shanghai, China. L4 draft is not applied here. */
 const L5_BARA_CA=['Now we\'re in Shanghai, China!','我们来到中国上海啦！'];
@@ -6768,7 +6768,7 @@ function l56CardNames(){try{
   document.head.appendChild(s);}
  const set=function(n,en,zh){const c=document.querySelector('#lgrid .lt[data-n="'+n+'"]');if(!c)return;
   let nm=c.querySelector('.lname');if(!nm){nm=document.createElement('span');nm.className='lname';c.appendChild(nm);}
-  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="zh">'+zh+'</span></span>';
+  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="en">'+zh+'</span></span>';
   c.setAttribute('aria-label','Level '+n+' — '+en+' '+zh);};
  set(5,'Shanghai','上海');set(6,'Hong Kong','香港');
 }catch(e){}}
@@ -7232,7 +7232,7 @@ function l6PlaceObs(row){
   if(row.key==='animal'){
    const skin=l6AnimalSkin();
    const frames=l6AnimalFrames(skin);
-   tex=(frames&&frames[0])||((skin==='dog'&&typeof TEX!=='undefined'&&TEX.obs_l6_animal_dog)?'obs_l6_animal_dog':'obs_l6_animal');
+   tex=(frames&&frames[0])||'obs_l6_animal';/* never spawn the static dog billboard */
    animal={skin:skin,frames:frames};
   }
   const sz=animal?l6AnimalSz(animal.skin,tex):l6Sz(tex,kind);
@@ -7546,13 +7546,12 @@ function l6HoldGreeting(){
    frames. Dog has no 4-frame cycle yet, so it keeps the static obs_l6_animal_dog.
    All run art faces screen-left; mirror when the animal crosses to the right.
    Canvas has 6px of transparent edge at the bottom; feet sit on that edge. */
-L6.ANIMAL_SKINS=['cat','dog','piglet','monkey'];
+L6.ANIMAL_SKINS=['cat','piglet','monkey'];/* 创意张 11-29: drop dog; groups rotate cat→piglet→monkey. Positions and jump unchanged. */
 L6.ANIMAL_FPS=8;L6.ANIMAL_CROSS_SECS=2.2;L6.ANIMAL_START=26;
-L6.ANIMAL_H={cat:0.55,dog:0.55,piglet:0.68,monkey:0.55};
+L6.ANIMAL_H={cat:0.55,piglet:0.68,monkey:0.55};
 L6.ANIMAL_PAD_B=6/440;/* feet on the 6px bottom edge */
 L6.ANIMAL_KEYS={
  cat:['obs_l6_cat_run_f0','obs_l6_cat_run_f1','obs_l6_cat_run_f2','obs_l6_cat_run_f3'],
- dog:[],
  piglet:['obs_l6_boar_run_f0','obs_l6_boar_run_f1','obs_l6_boar_run_f2','obs_l6_boar_run_f3'],
  monkey:['obs_l6_monkey_run_f0','obs_l6_monkey_run_f1','obs_l6_monkey_run_f2','obs_l6_monkey_run_f3']
 };
@@ -7805,7 +7804,7 @@ function l6Want(){return ((+window.__LEVEL||0)>=6)||(typeof isL6==='function'&&i
 
 {const _fin=finish;finish=function(){const r=_fin.apply(this,arguments);try{const u=lvUnlocked();const lv=(S&&S.level)|0;if(lv===5&&!u[6]){u[6]=1;store.set('levels',u);store.set('levels_new',6);} }catch(e){}return r;};}
 
-try{if(typeof LV29!=='undefined'){LV29[5]=['Shanghai'];LV29[6]=['Hong Kong'];}}catch(e){}
+try{if(typeof LV29!=='undefined'){LV29[5]=['Shanghai','上海'];LV29[6]=['Hong Kong','香港'];}}catch(e){}
 try{if(typeof LEVELS!=='undefined'&&LEVELS[5]){LEVELS[5].built=true;LEVELS[5].en='Hong Kong';LEVELS[5].en1='Hong Kong';LEVELS[5].enWrap=['Hong Kong'];}}catch(e){}
 /* James 11-29: Bara's Canada line → Hong Kong, China. L4 draft is not applied here. */
 const L6_BARA_CA=['Hong Kong, China, here we come!','我们来到中国香港啦！'];
@@ -7825,7 +7824,7 @@ function l56CardNames(){try{
   document.head.appendChild(s);}
  const set=function(n,en,zh){const c=document.querySelector('#lgrid .lt[data-n="'+n+'"]');if(!c)return;
   let nm=c.querySelector('.lname');if(!nm){nm=document.createElement('span');nm.className='lname';c.appendChild(nm);}
-  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="zh">'+zh+'</span></span>';
+  nm.innerHTML='<span class="len lv29"><span class="en">'+en+'</span><span class="en">'+zh+'</span></span>';
   c.setAttribute('aria-label','Level '+n+' — '+en+' '+zh);};
  set(5,'Shanghai','上海');set(6,'Hong Kong','香港');
 }catch(e){}}
