@@ -4652,7 +4652,7 @@ const L4_RINGS=[400,820,1130,2230,2470];
 const L4_NARROW=[[680,760,'duck'],[900,980,'jump']];
 const L4_TAM=[1840,1920];
 const L4_ITEMS=[['bird',1,770],['melon',1,890],['orange',0,1085],['orange',0,1700],['orange',1,1880],['orange',1,2060],['yuzu',2,2105],['bird',1,2185]];
-const L4_ENV=[[101,0],[189,1],[356,2],[459,0],[559,2],[760,1],[880,0],[999,1],[1236,1],[1297,2],[1421,1],[1539,0],[1688,0],[1827,1],[1939,2],[2095,0],[2175,1],[2362,1],[2382,2],[2418,0]];
+const L4_ENV=[[510,1],[530,1],[559,1],[610,1],[630,1],[680,1],[760,1],[994,1],[1036,2],[1085,2],[1196,1],[1236,1],[1256,1],[1297,1],[1439,1],[1536,1],[1670,0],[1694,0],[1760,2],[1826,2],[1921,1],[1941,0],[2002,2],[2182,0],[2202,0],[2242,0],[2262,0],[2282,0],[2502,1],[2640,1]];
 const L4_KEY={coal:'obs_l4_coal_pile',lion:'obs_l4_stone_lion',stone:'obs_l4_stone_threshold',pole:'obs_l4_laundry_pole',cart:'obs_l4_tanghulu_cart',fence:'obs_l4_low_fence',puddle:'obs_l4_puddle',bikes:'obs_l4_shared_bikes',beam:'obs_l4_corridor_beam',ice:'obs_l4_lake_ice'};
 const L4_KIND={coal:'hard',lion:'hard',stone:'jump',pole:'duck',cart:'hard',fence:'jump',puddle:'soft',bikes:'hard',beam:'duck',ice:'soft'};
 const L4_SFX_OBS={obs_l4_coal_pile:'sfx_l4_obs_coal_bricks',obs_l4_stone_lion:'sfx_l4_obs_stone_lion',obs_l4_stone_threshold:'sfx_l4_obs_stone_step',obs_l4_laundry_pole:'sfx_l4_obs_laundry_pole',obs_l4_tanghulu_cart:'sfx_l4_obs_tanghulu_cart',obs_l4_low_fence:'sfx_l4_obs_low_fence',obs_l4_puddle:'sfx_l4_obs_puddle_splash',obs_l4_shared_bikes:'sfx_l4_obs_shared_bikes',obs_l4_shared_bikes_gate_gap0:'sfx_l4_obs_shared_bikes',obs_l4_shared_bikes_gate_gap1:'sfx_l4_obs_shared_bikes',obs_l4_shared_bikes_gate_gap2:'sfx_l4_obs_shared_bikes',obs_l4_corridor_beam:'sfx_l4_obs_corridor_beam',obs_l4_lake_ice:'sfx_l4_obs_lake_ice'};
@@ -4816,7 +4816,7 @@ function l4SpawnAll(){
   if(o&&o.m&&typeof TEX!=='undefined'&&TEX.pickup_l4_red_envelope){try{const key='pickup_l4_red_envelope';const ar=(typeof l3Ar==='function'&&l3Ar(key))||1,hh=1.05;
    o.m.geometry=new THREE.PlaneGeometry(hh*ar,hh);o.m.material=SP(key);o.m.position.y=.62;o.skin=key;o.ii=-1;}catch(e){}}});
  window.__L4SPAWN=objs.filter(o=>o&&o.type==='l2obs').map(o=>({key:o.key,z:o.z,lane:o.lane,kind:o.kind,x:+((o.m&&o.m.position.x)||0).toFixed(2)}));
- console.info('[L4] spawn obs',window.__L4SPAWN.length,'env',L4_ENV.length);
+ console.info('[L4] v0.6 spawn obs',window.__L4SPAWN.length,'env',L4_ENV.filter(r=>(+r[0]||0)>=(window.__L4_ENV_MIN_Z||500)).length);
 }
 
 /* ---- props: walls, couplets, Chang'an roadside, bridge already via lodge ---- */
@@ -5659,24 +5659,27 @@ console.info('[p39b] L4 audio + lamp post + batch4 UI ready');
    (finish 2800), hint priority (verdicts 1.2 s), riddle/fork prompts at the stop, obstacle SFX wiring, card copy, fast-card limit +6 s.
    isL4 only (L1–L3 untouched; shared tables L3Q.FORKS/FINAL, L2Q.SEC, CARDS_CFG.FAST_X are swapped in on L4 and restored off L4).
    Removable as one block (frozen proof: strip this block → real_final26). ==== */
-const P40={ver:'v0.3.3',log:[],SUBLOG:[],hintUntil:0,_pick:0,BAK:null,
+const P40={ver:'v0.6',log:[],SUBLOG:[],hintUntil:0,_pick:0,BAK:null,
  SEC:[220,1250,2250,2800],FORKS:[1380,1580,1880,2080],FINAL:2720,LEN:2840,EXT:100,FAST_ADD:6,
  GUIDE_Z:2027,RUN_IN:[2790,2806]};
 window.P40=P40;
-/* ---- v0.3.3 data (doc L4_positions_v0.3.3.md / l4_positions_check_v033.py) ---- */
+/* ---- v0.6 data (doc L4_positions_v0.6.md / l4_positions_check_v06.py); obstacles locked, hongbao rebalanced ---- */
 P40.OBS=[
- ['coal',60,[1]],['coal',102,[1,2]],['coal',123,[2]],['coal',154,[0,2]],['coal',174,[2]],['coal',187,[0]],['coal',218,[0,1]],['coal',251,[1]],
- ['lion',315,[1]],['lion',357,[0]],['lion',450,[2]],['stone',500,[0,1,2]],['lion',550,[0,2]],['pole',600,[0,1,2]],['pole',725,[1]],['pole',750,[1]],
- ['cat',870,[2]],['stone',905,[1]],['stone',925,[1]],['stone',945,[1]],['stone',965,[1]],['cart',1035,[1]],['stall',1089,[1]],['fence',1195,[0]],
- ['cat',1242,[0]],['stall',1242,[2]],['fence',1266,[0,2]],['fence',1296,[0,2]],['puddle',1338,[0]],['fence',1430,[0,2]],['bikes',1480,[1]],
- ['bikes',1521,[1]],['cat',1530,[0]],['puddle',1530,[2]],['ebike',1640,[1]],['stall',1680,[2]],['pigeons',1720,[0,1,2]],['bikes',1760,[0,1]],
- ['selfie',1800,[1]],['puddle',1921,[0]],['bikes',1939,[1,2]],['tour',2028,[1,2]],['cat',2121,[0]],['puddle',2141,[0]],['ebike',2142,[2,1]],
- ['tour',2190,[1,2]],['grandma',2235,[1,2]],['tour',2275,[1,2]],['beam',2410,[0,1,2]],['beam',2452,[0,1,2]],['selfie',2472,[0,2]],
- ['beam',2492,[0,1,2]],['beam',2528,[0,1,2]],['ice',2630,[0,2]]];
+ ['coal',60,[1]],['coal',102,[1, 2]],['coal',123,[2]],['coal',154,[0, 2]],['coal',174,[2]],['coal',187,[0]],['coal',218,[0, 1]],
+ ['coal',251,[1]],['lion',315,[1]],['lion',357,[0]],['lion',450,[2]],['stone',500,[0, 1, 2]],['lion',550,[0, 2]],['pole',600,[0, 1, 2]],
+ ['coal',620,[0, 2]],['pole',725,[1]],['pole',750,[1]],['cat',870,[2]],['coal',870,[1]],['stone',905,[1]],['stone',925,[1]],
+ ['stone',945,[1]],['stone',965,[1]],['cart',1035,[1]],['cat',1035,[0]],['coal',1084,[0]],['stall',1084,[1]],['cat',1195,[2]],
+ ['fence',1195,[0]],['cat',1242,[0]],['stall',1242,[2]],['fence',1266,[0, 2]],['fence',1296,[0, 2]],['coal',1338,[2]],['puddle',1338,[0]],
+ ['fence',1430,[0, 2]],['bikes',1480,[1]],['cat',1480,[0]],['bikes',1521,[1]],['cat',1530,[0]],['puddle',1530,[2]],['bikes',1640,[0]],
+ ['ebike',1640,[1]],['pole',1660,[0, 1, 2]],['stall',1680,[2]],['pigeons',1720,[0, 1, 2]],['bikes',1740,[0, 1]],['bikes',1760,[0, 1]],['selfie',1800,[0]],
+ ['selfie',1800,[1]],['bikes',1820,[0, 1]],['puddle',1921,[0]],['bikes',1939,[1, 2]],['tour',2028,[1, 2]],['cat',2121,[0]],['puddle',2141,[0]],
+ ['ebike',2142,[2, 1]],['tour',2190,[1, 2]],['grandma',2235,[1, 2]],['fence',2255,[2]],['lion',2255,[1]],['tour',2275,[1, 2]],['beam',2410,[0, 1, 2]],
+ ['bikes',2430,[0, 1]],['beam',2452,[0, 1, 2]],['selfie',2472,[0, 2]],['beam',2492,[0, 1, 2]],['beam',2528,[0, 1, 2]],['ice',2630,[0, 2]]
+];
 P40.FULL={stone:1,pole:1,beam:1,pigeons:1};
 P40.ONEOBJ={tour:1,grandma:1,ebike:1};
 P40.ITEMS=[['orange',2,357],['bird',1,770],['melon',1,915],['orange',0,1680],['orange',0,1955],['orange',1,1980],['yuzu',0,2170],['bird',1,2472]];
-P40.ENV=[[101,0],[195,1],[274,2],[459,0],[559,1],[760,1],[935,1],[994,1],[1236,1],[1297,1],[1439,1],[1536,1],[1670,0],[1694,0],[1760,2],[1826,2],[1921,1],[1941,0],[2002,2],[2182,0]];
+P40.ENV=[[510,1],[530,1],[559,1],[610,1],[630,1],[680,1],[760,1],[994,1],[1036,2],[1085,2],[1196,1],[1236,1],[1256,1],[1297,1],[1439,1],[1536,1],[1670,0],[1694,0],[1760,2],[1826,2],[1921,1],[1941,0],[2002,2],[2182,0],[2202,0],[2242,0],[2262,0],[2282,0],[2502,1],[2640,1]];
 P40.HINTS=[
  {key:'coal',obs:60,at:15,en:'Coal bricks ahead — switch lanes!',zh:'前面有蜂窝煤，换道！'},
  {key:'lion',obs:315,at:270,en:'Stone lion — switch lanes!',zh:'石狮子，换道！'},
