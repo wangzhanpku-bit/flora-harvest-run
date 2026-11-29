@@ -4100,7 +4100,7 @@ function l3LodgeFinishAudit(){const out={rule:'L3 lodge: z = finish+15 (beyond 2
 window.l3LodgeFinishAudit=l3LodgeFinishAudit;
 /* ===== patch29 (James 20:50; 创意张/市场赵 refinements) ===== */
 /* (1) Level select: English place name on the L1–L3 cards (James: select cards English-only, big & clear). Same font size + same box on all three. */
-const LV29={1:['Maple Ridge','Farm'],2:['Vancouver','Stanley Park'],3:['Whistler','Mountain']};
+const LV29={1:['Maple Ridge Farm','枫树岭农场'],2:['Vancouver Stanley Park','温哥华斯坦利公园'],3:['Whistler Mountain','惠斯勒雪山']};
 function lv29Names(){const cards=[...document.querySelectorAll('#lgrid .lt')].filter(c=>LV29[+c.dataset.n]);if(!cards.length)return;
  cards.forEach(c=>{const n=+c.dataset.n;let nm=c.querySelector('.lname');if(!nm){nm=document.createElement('span');nm.className='lname';c.appendChild(nm);}nm.removeAttribute('aria-hidden');
   nm.innerHTML='<span class="len lv29">'+LV29[n].map(t=>'<span class="en">'+t+'</span>').join('')+'</span>';c.setAttribute('aria-label','Level '+n+' — '+LV29[n].join(' '));});
@@ -4643,6 +4643,7 @@ window.__v083={LEVELS,AB,L2_INTRO,L3_INTRO,curLevel,safeStartSecs,isL3};
 
 /* ==== patch36 L4 Beijing / Chinese New Year (James 2026-11-15). All L4 behaviour behind isL4(); L1–L3 function bodies untouched. ==== */
 function isL4(){return (typeof curLevel==='function'?curLevel():(+window.__LEVEL||0))>=4;}
+function isExactL4(){return (typeof curLevel==='function'?curLevel():(+window.__LEVEL||0))===4;}
 window.isL4=isL4;
 
 /* ---- data (snap once, swap on L4, restore otherwise) ---- */
@@ -4811,7 +4812,7 @@ function l4PlaceObs(row){
 }
 function l4SpawnAll(){
  L4_OBS_FIXED.forEach(l4PlaceObs);
- L4_ENV.forEach(([z,ln])=>{addObj('pumpkin',ln,z,{skin:'pickup_l4_red_envelope'});const o=objs[objs.length-1];
+ L4_ENV.forEach(([z,ln])=>{if(typeof isExactL4==='function'?!isExactL4():((typeof curLevel==='function'?curLevel():(+window.__LEVEL||0))!==4))return;if((+z||0)<(window.__L4_ENV_MIN_Z||500))return;addObj('pumpkin',ln,z,{skin:'pickup_l4_red_envelope'});const o=objs[objs.length-1];
   if(o&&o.m&&typeof TEX!=='undefined'&&TEX.pickup_l4_red_envelope){try{const key='pickup_l4_red_envelope';const ar=(typeof l3Ar==='function'&&l3Ar(key))||1,hh=1.05;
    o.m.geometry=new THREE.PlaneGeometry(hh*ar,hh);o.m.material=SP(key);o.m.position.y=.62;o.skin=key;o.ii=-1;}catch(e){}}});
  window.__L4SPAWN=objs.filter(o=>o&&o.type==='l2obs').map(o=>({key:o.key,z:o.z,lane:o.lane,kind:o.kind,x:+((o.m&&o.m.position.x)||0).toFixed(2)}));
@@ -4951,7 +4952,7 @@ function l4GrandpaGive(done){
  if(G._l4RunDone)give();else G._l4RunCb=give;
 }
 
-function l4AskFinal(o,q){S._l4Final=1;S._gondTry=(S._gondTry|0)+1;if(typeof l3GondTrim==='function')q=l3GondTrim(q,S._gondTry);
+function l4AskFinal(o,q){if(typeof isExactL4==='function'&&!isExactL4())return;S._l4Final=1;S._gondTry=(S._gondTry|0)+1;if(typeof l3GondTrim==='function')q=l3GondTrim(q,S._gondTry);
  L2ST.log.push({kind:'final',where:'bridge',id:q&&q.id,section:q&&q.section,z:o.z});
  ask(q,'l2final',ok=>{if(ok){o.caught=1;S._l4Final=0;try{l2Snd('sfx_l4_riddle_stand');}catch(e){}sub(bi('Final cleared! On to the 17-Arch Bridge!','终极题答对啦！冲向十七孔桥！'),1500);l2AfterStop(o,ok);return;}
   const nq=(o.spare&&o.spare.length)?o.spare.shift():q;S.speed=0;S.mzRamp=0;sub(bi('Try one more!','再来一题！'),2000);
@@ -4999,7 +5000,7 @@ function l4LevelSwitch(on){l4ApplyData(on);
  L2ST.stops.sort((a,b)=>a.z-b.z);
  console.info('[L4] quiz stops',L2ST.stops.map(o=>o.kind+'@'+o.z+':'+(o.q&&o.q.id)).join(' '),'forks',forks.filter(f=>f.l2).map(f=>f.zf+':'+f.q.id).join(' '));};}
 
-{const _as=l2AskStop;l2AskStop=function(o){if(!isL4())return _as.apply(this,arguments);
+{const _as=l2AskStop;l2AskStop=function(o){if(!isExactL4())return _as.apply(this,arguments);
  S.speed=0;S.l2Brk=1;
  if(o.kind==='ring'){L2ST.log.push({kind:'ring',where:o.where,id:o.q.id,section:o.q.section,z:o.z});try{play('sfx_l4_riddle_stand');}catch(e){}ask(o.q,'l2ring',ok=>l2AfterStop(o,ok));}
  else if(o.summit){S._gondHurt=0;S._gondTry=0;S._l3Summit=0;S._l4Final=1;try{play('sfx_l4_riddle_stand');}catch(e){}l4AskFinal(o,o.q);}
@@ -5022,10 +5023,10 @@ function l4QuizFit(){try{const qen=document.getElementById('qen'),qzh=document.g
  window.__L4QFIT={id:S&&S.qq&&S.qq.id,fs0,fs,zhFs:qzh?parseFloat(getComputedStyle(qzh).fontSize):null,scroll,qenH:Math.round(qen.getBoundingClientRect().height),qenScrollH:qen.scrollHeight,bottom0:b0,bottom:Math.round(last()),lim:Math.round(lim()),vh:innerHeight,fits:last()<=lim()};
  (window.__L4QFITLOG=window.__L4QFITLOG||[]).push(window.__L4QFIT);
 }catch(e){console.warn('[L4] quizfit',e);}}
-{const _ak=ask;ask=function(q,kind,cb){const r=_ak.apply(this,arguments);try{if(isL4()){l4QuizFit();const tag=document.getElementById('qtag');if(tag){if(kind==='l2final'&&S&&S._l4Final)tag.innerHTML=biHTML('Bridge Final','十七孔桥终极题');else if(kind==='l2ring'||kind==='l2final')tag.innerHTML=biHTML('Lantern Riddle','灯谜');}}}catch(e){}return r;};}
+{const _ak=ask;ask=function(q,kind,cb){const r=_ak.apply(this,arguments);try{if(isL4()){l4QuizFit();const tag=document.getElementById('qtag');if(tag){if(kind==='l2final'&&isExactL4()&&S&&S._l4Final)tag.innerHTML=biHTML('Bridge Final','十七孔桥终极题');else if(kind==='l2ring'||kind==='l2final')tag.innerHTML=biHTML('Lantern Riddle','灯谜');}}}catch(e){}return r;};}
 
-{const _gf=l3GondFree;l3GondFree=function(kind){if(isL4()&&kind==='l2final'&&S&&S._l4Final)return !!S._gondHurt;return _gf.apply(this,arguments);};}
-{const _gm=l3GondMark;l3GondMark=function(kind){if(isL4()&&kind==='l2final'&&S&&S._l4Final){S._gondHurt=1;return;}return _gm.apply(this,arguments);};}
+{const _gf=l3GondFree;l3GondFree=function(kind){if(isExactL4()&&kind==='l2final'&&S&&S._l4Final)return !!S._gondHurt;return _gf.apply(this,arguments);};}
+{const _gm=l3GondMark;l3GondMark=function(kind){if(isExactL4()&&kind==='l2final'&&S&&S._l4Final){S._gondHurt=1;return;}return _gm.apply(this,arguments);};}
 
 {const _qp=l3QuizPending;l3QuizPending=function(){if(isL4())return false;return _qp.apply(this,arguments);};}
 
@@ -5177,7 +5178,7 @@ function l4LetterPaper(){try{if(isL4()){const ov=document.getElementById('letter
    if(L4_PLAY_MAP[k])k=L4_PLAY_MAP[k];
   }}catch(e){}return _pl.apply(this,[k].concat([].slice.call(arguments,1)));};}
 
-{const _sb=sub;sub=function(t,ms){try{if(isL4()&&typeof t==='string'){
+{const _sb=sub;sub=function(t,ms){try{if(isExactL4()&&typeof t==='string'){
    let mapped=null;
    for(const [fr,to] of L4_SUB_MAP){const a='\x01'+fr[0]+'\x02';if(t.indexOf(a)===0||t===fr[0]||(t.indexOf(fr[0])>=0&&t.indexOf(fr[1])>=0)){mapped=to;break;}}
    if(mapped)t=bi(mapped[0],mapped[1]);
@@ -5200,7 +5201,7 @@ function l4LetterPaper(){try{if(isL4()){const ov=document.getElementById('letter
  return r;};}
 
 try{if(typeof LEVELS!=='undefined'&&LEVELS[3])LEVELS[3].built=true;}catch(e){}
-try{if(typeof LV29!=='undefined')LV29[4]=['Beijing'];}catch(e){}
+try{if(typeof LV29!=='undefined')LV29[4]=['Beijing','北京'];}catch(e){}
 
 {const _dl=drawLevels;drawLevels=function(){const r=_dl.apply(this,arguments);try{
   const b=document.querySelector('#lgrid .lt[data-n="4"]');if(!b)return r;
@@ -5345,9 +5346,9 @@ const P39_SUB=[
 function p39MapSub(t){if(typeof t!=='string')return t;
  for(const [fr,to] of P39_SUB){const a='\x01'+fr[0]+'\x02';if(t.indexOf(a)===0||t===fr[0]||(t.indexOf(fr[0])>=0&&t.indexOf(fr[1])>=0))return bi(to[0],to[1]);}
  return t;}
-{const _sb=sub;sub=function(t,ms){try{if(typeof isL4==='function'&&isL4()&&typeof t==='string')t=p39MapSub(t);}catch(e){}return _sb.apply(this,[t].concat([].slice.call(arguments,1)));};}
+{const _sb=sub;sub=function(t,ms){try{if(typeof isExactL4==='function'&&isExactL4()&&typeof t==='string')t=p39MapSub(t);}catch(e){}return _sb.apply(this,[t].concat([].slice.call(arguments,1)));};}
 
-{const _tip=tip;tip=function(k,en,zh,delay){try{if(typeof isL4==='function'&&isL4()){
+{const _tip=tip;tip=function(k,en,zh,delay){try{if(typeof isExactL4==='function'&&isExactL4()){
   if(k==='wrong'){en='Wrong answers cost a lantern.';zh='答错会掉一盏灯笼。';}
   else if(k==='wall'){en='Bumping into things costs a lantern.';zh='撞上东西会掉一盏灯笼。';}
   else if(k==='pond'){en='Splash! No lanterns lost!';zh='哗啦！灯笼没掉！';}
@@ -6674,10 +6675,24 @@ function l5ShengSay(){const t0=performance.now(),me=S;
 
 {const _qs5=l2QuizStep;l2QuizStep=function(dt){const r=_qs5.apply(this,arguments);try{if(isL5())l5StallSync();}catch(e){}return r;};}/* stall fix: late TEX load → (re)build stall */
 
+
+function l5AskFinal(o,q){
+ S._l5Final=1;try{S._l4Final=0;}catch(e){}
+ S._gondTry=(S._gondTry|0)+1;if(typeof l3GondTrim==='function')q=l3GondTrim(q,S._gondTry);
+ try{L2ST.log.push({kind:'final',where:'xintiandi',id:q&&q.id,section:q&&q.section,z:o.z});}catch(e){}
+ try{sub(bi('Final question at Xintiandi!','新天地终极题！'),2400);}catch(e){}
+ ask(q,'l2final',ok=>{
+  if(ok){o.caught=1;S._l5Final=0;try{l2Snd('sfx_l5_quiz_stall');}catch(e){}
+   sub(bi('Final cleared! On to Xintiandi!','终极题答对啦！冲向新天地！'),1500);l2AfterStop(o,ok);return;}
+  const nq=(o.spare&&o.spare.length)?o.spare.shift():q;S.speed=0;S.mzRamp=0;sub(bi('Try one more!','再来一题！'),2000);
+  setTimeout(()=>{if(S&&!S.over&&S.mode==='run'){S.speed=0;l5AskFinal(o,nq);}},1100);
+ });
+}
+
 {const _as=l2AskStop;l2AskStop=function(o){if(!isL5())return _as.apply(this,arguments);
  S.speed=0;S.l2Brk=1;
  if(o.kind==='ring'){L2ST.log.push({kind:'ring',where:o.where,id:o.q&&o.q.id,z:o.z});ask(o.q,'l2ring',ok=>l2AfterStop(o,ok));}
- else if(o.summit){S._gondHurt=0;S._gondTry=0;S._l3Summit=0;S._l5Final=1;S._l4Final=1;if(typeof l4AskFinal==='function')l4AskFinal(o,o.q);else ask(o.q,'l2final',ok=>l2AfterStop(o,ok));}
+ else if(o.summit){S._gondHurt=0;S._gondTry=0;S._l3Summit=0;S._l5Final=1;S._l4Final=0;if(typeof l5AskFinal==='function')l5AskFinal(o,o.q);else if(typeof l4AskFinal==='function')l4AskFinal(o,o.q);else ask(o.q,'l2final',ok=>l2AfterStop(o,ok));}
  else{_as.apply(this,arguments);}
  try{(window.__L5QUIZ||(window.__L5QUIZ=[])).push({kind:o.kind,z:o.z,id:o.q&&o.q.id,t:+((S&&S.runT)||0).toFixed(2)});}catch(e){}};}
 
@@ -7024,4 +7039,51 @@ console.info('[L5] patch43 ready — positions v0.4 + design v0.4 e-bike/grandma
  const go=()=>{if(!store.get('hero_set',false)){showSettings();return;}try{campClear();}catch(e){}beginAdventure({level:lv});};
  setTimeout(()=>{if(window.__SMOOTH||window.__audReady)go();else whenAudioReady(go);},600);}catch(e){}})();
 try{V083.ver='v0.9.0-l5test';const v=document.getElementById('ver');if(v)v.textContent=V083.ver;}catch(e){}
+
+/* James 11-29 创意张 locked: L1–L3 finish catch-up lines. Subtitles only; existing finish SFX unchanged. */
+(function(){
+ if(window.__L123_CATCH_LINE)return;window.__L123_CATCH_LINE=1;
+ const LINES={
+  1:['Come in and sit a while!','欢迎来我家坐一坐！'],
+  2:['I only wanted to say: don\'t stay out alone after dark.','我只是告诉你，天黑别一个人在外面。'],
+  3:['Want to try my honey?','想不想尝尝我的蜂蜜？']
+ };
+ const _fin=finish;
+ finish=function(){
+  const r=_fin.apply(this,arguments);
+  try{
+   const lv=(typeof curLevel==='function'?curLevel():(+window.__LEVEL||0))|0;
+   if(lv<1||lv>3)return r;
+   if(typeof isL5==='function'&&isL5())return r;
+   if(typeof isL6==='function'&&isL6())return r;
+   const p=LINES[lv];if(!p)return r;
+   if(lv===3&&typeof S!=='undefined'&&S&&S._l3Lodge){
+    const G=S._l3Lodge;
+    if(typeof G.arrive==='function'&&!G._catchLine){
+     const _arr=G.arrive;
+     G.arrive=function(){
+      const rr=_arr.apply(this,arguments);
+      try{G._catchLine=1;G._catchHoldUntil=performance.now()+6400;setTimeout(function(){try{if(S&&S.mode==='end'&&S._l3Lodge===G){try{const ov=document.getElementById('letter');if(ov)ov.style.display='none';}catch(e2){}sub(bi(p[0],p[1]),2500);}}catch(e){}},3700);}catch(e){}
+      return rr;
+     };
+    }
+   }else{
+    setTimeout(function(){try{if(S&&S.mode==='end')sub(bi(p[0],p[1]),3200);}catch(e){}},80);
+   }
+  }catch(e){}
+  return r;
+ };
+})();
+{const _slc=showLetter;showLetter=function(){
+  try{
+    const lv=(typeof curLevel==='function'?curLevel():(+window.__LEVEL||0))|0;
+    const G=(typeof S!=='undefined'&&S)?S._l3Lodge:null;
+    if(lv===3&&G&&G._catchHoldUntil&&performance.now()<G._catchHoldUntil){
+      const w=Math.max(0,G._catchHoldUntil-performance.now()),args=arguments,self=this;
+      setTimeout(function(){_slc.apply(self,args);},w);
+      return;
+    }
+  }catch(e){}
+  return _slc.apply(this,arguments);
+};}
 </script></body></html>
