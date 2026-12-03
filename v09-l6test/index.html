@@ -8275,12 +8275,14 @@ function l6FinishCutscene(done){
  };
  const PHOTO={
   1:'finish_l1_farmhouse_home',
+  2:'finish_l2_lost_lagoon',
   3:'finish_summit_lodge',
   4:'finish_l4_bridge_arch',
   5:'finish_l5_xintiandi_door',
   6:'finish_l6_peak_terrace'
  };
  const PHOTO_FILE={
+  finish_l2_lost_lagoon:'assets/tex/finish_l2_lost_lagoon.ef6ab4e6.webp',
   finish_l5_xintiandi_door:'assets/tex/finish_l5_xintiandi_door.111ad0ed.webp',
   finish_l6_peak_terrace:'assets/tex/finish_l6_peak_terrace.9280bc5d.webp'
  };
@@ -8426,7 +8428,7 @@ function l6FinishCutscene(done){
    const book=document.getElementById('book');
    if(book&&book.classList.contains('p40cL4'))return;/* L4 clear-page collection stays L4 cards only */
    if(body.querySelector('.amemGrid'))return;
-   const html='<h3 class="bi bk bkh amemHead"><span class="en">Clear commemorations <span class="small">photos &amp; letters</span></span><span class="zh">通关纪念（照片和信）</span></h3>'+
+   const html='<h3 class="bi bk bkh amemHead"><span class="en">Clearance memories</span><span class="zh">通关纪念（照片和信）</span></h3>'+
     '<div class="amemGrid">'+[1,2,3,4,5,6].map(albumPageHTML).join('')+'</div>';
    body.insertAdjacentHTML('afterbegin',html);
   }catch(e){console.warn('[album mem]',e);}
