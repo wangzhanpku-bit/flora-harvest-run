@@ -7253,8 +7253,8 @@ function l6PlaceObs(row){
   addObj('l2obs',ln,row.z,{key:tex,kind,sz,flat:(ground&&!animal)?1:0,y0:animal?l6AnimalY(sz[1]):(ground?l6FlatY():undefined)});
   const o=objs[objs.length-1];if(o){o.key=tex;o.l6=row.key;o.lanes=row.lanes.slice();if(L6.MOVING[row.key])o.look=26;
    if(animal){o.kind='jump';o.l6skin=animal.skin;o.l6frames=animal.frames;o.l6h=sz[1];o.l6cross=1;o.l6t=0;
-    const laneW=(typeof LANE==='number'?LANE:2.2),dir=((L6._animalN||1)%2)?1:-1;
-    o.l6fromX=-dir*laneW*1.7;o.l6toX=dir*laneW*1.7;if(o.m){o.m.position.x=o.l6fromX;o.m.position.y=l6AnimalY(sz[1]);l6AnimalFace(o);}}}
+    const laneW=(typeof LANE==='number'?LANE:2.2),fromRight=(ln>=2);/* table lane sets start side: 0 from left, 2 from right (not spawn-order alternation) */
+    o.l6fromX=fromRight?laneW*1.7:-laneW*1.7;o.l6toX=fromRight?-laneW*1.7:laneW*1.7;if(o.m){o.m.position.x=o.l6fromX;o.m.position.y=l6AnimalY(sz[1]);l6AnimalFace(o);}}}
  });
 }
 {const _ht=hitTest;hitTest=function(o){
