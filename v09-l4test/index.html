@@ -4099,7 +4099,7 @@ function l3LodgeFinishAudit(){const out={rule:'L3 lodge: z = finish+15 (beyond 2
 window.l3LodgeFinishAudit=l3LodgeFinishAudit;
 /* ===== patch29 (James 20:50; 创意张/市场赵 refinements) ===== */
 /* (1) Level select: English place name on the L1–L3 cards (James: select cards English-only, big & clear). Same font size + same box on all three. */
-const LV29={1:['Maple Ridge Farm','枫树岭农场'],2:['Vancouver Stanley Park','温哥华斯坦利公园'],3:['Whistler Mountain','惠斯勒雪山']};
+const LV29={1:['Maple Ridge Farm','枫树岭农场'],2:['Stanley Park','温哥华斯坦利公园'],3:['Whistler Mountain','惠斯勒雪山']};
 function lv29Names(){const cards=[...document.querySelectorAll('#lgrid .lt')].filter(c=>LV29[+c.dataset.n]);if(!cards.length)return;
  cards.forEach(c=>{const n=+c.dataset.n;let nm=c.querySelector('.lname');if(!nm){nm=document.createElement('span');nm.className='lname';c.appendChild(nm);}nm.removeAttribute('aria-hidden');
   nm.innerHTML='<span class="len lv29">'+LV29[n].map(t=>'<span class="en">'+t+'</span>').join('')+'</span>';c.setAttribute('aria-label','Level '+n+' — '+LV29[n].join(' '));});
@@ -6134,9 +6134,9 @@ drawPickers();
 (function(){
  if(window.__L123_CATCH_LINE)return;window.__L123_CATCH_LINE=1;
  const LINES={
-  1:['Come in and sit a while!','欢迎来我家坐一坐！'],
-  2:['I only wanted to say: don\'t stay out alone after dark.','我只是告诉你，天黑别一个人在外面。'],
-  3:['Want to try my honey?','想不想尝尝我的蜂蜜？']
+  1:['Come visit my farmhouse!','来我的农舍坐坐吧！'],
+  2:['I just wanted to remind you: don\'t ride alone when it\'s late. Stay safe.','只是想提醒你，太晚了别一个人骑车，注意安全。'],
+  3:['Never leave the ski run. The mountain is dangerous.','滑雪一定不要离开雪道，山里很危险。']
  };
  const _fin=finish;
  finish=function(){
@@ -6270,7 +6270,7 @@ drawPickers();
 /* 创意张 11-29: non-Bara character lines (officer / farmer / tramp / bear / 阿婆) use a plain #sub box with no Bara avatar. Late wrap so existing sub() wrappers cannot drop the flag. Generic Bara / hint path is unchanged. */
 (function(){
  if(window.__NOAV_WRAP)return;window.__NOAV_WRAP=1;
- const RX=/Have a mooncake|来块月饼|Come in and sit a while|欢迎来我家坐一坐|don't stay out alone after dark|天黑别一个人在外面|Want to try my honey|想不想尝尝我的蜂蜜|Have a taste of my zongzi|尝一尝粽子/;
+ const RX=/Have a mooncake|来块月饼|Come in and sit a while|欢迎来我家坐一坐|Come visit my farmhouse|来我的农舍坐坐吧|don't stay out alone after dark|天黑别一个人在外面|don't ride alone when it's late|太晚了别一个人骑车|Want to try my honey|想不想尝尝我的蜂蜜|Never leave the ski run|滑雪一定不要离开雪道|Have a taste of my zongzi|尝一尝粽子/;
  const _sb=sub;
  sub=function(t,ms,opt){
   let want=false;
@@ -6280,6 +6280,225 @@ drawPickers();
   try{const e=document.getElementById('sub');if(e){if(want)e.classList.add('noAv');else if(opt&&opt.noAv===0)e.classList.remove('noAv');}}catch(e){}
   return r;
  };
+})();
+
+
+/* James / 创意张 12-03: A already applied above. D) Collection album — one commemorative page per cleared level.
+   Top half: finish photo cropped to the album card photo window (aspect 600/680).
+   Bottom half: that level's Dad letter, EN over CN, all paragraphs at once, scrollable (same rule as in-level letters).
+   Uncleared pages show the locked state only — no photo, no letter.
+   Subtitles / give poses are unchanged. Formal and preview are not in this pack. */
+(function(){
+ if(window.__ALBUM_MEM)return;window.__ALBUM_MEM=1;
+ const st=document.createElement('style');st.id='albumMemCss';
+ st.textContent=
+  '#bookBody .amemHead{margin:10px 0 6px;text-align:left}'+
+  '#bookBody .amemHead .en{font-size:16px}#bookBody .amemHead .zh{font-size:13px}'+
+  '#bookBody .amemGrid{display:flex;flex-direction:column;gap:14px;margin:0 0 16px}'+
+  '#bookBody .amem{background:#fff3d6;border:2px solid #e0b06a;border-radius:14px;padding:10px 10px 12px;text-align:left}'+
+  '#bookBody .amem .amemTitle .en{display:block;font:700 15px Fredoka,sans-serif;color:#4a2a10}'+
+  '#bookBody .amem .amemTitle .zh{display:block;font:500 13px "Noto Sans SC",sans-serif;color:#7a5a3a;margin-top:1px}'+
+  '#bookBody .amem .amemPhoto{width:min(100%,280px);margin:8px auto 0;aspect-ratio:600/680;overflow:hidden;border-radius:10px;background:#e8d0a8;box-shadow:0 2px 0 #c48a3a}'+
+  '#bookBody .amem .amemPhoto img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}'+
+  '#bookBody .amem .amemPhoto.miss{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7a5a3a;text-align:center;padding:12px}'+'#bookBody .amem .amemPhoto.miss .en{display:block;font:700 13px Fredoka,sans-serif;color:#7a5a3a}'+'#bookBody .amem .amemPhoto.miss .zh{display:block;font:500 12px "Noto Sans SC",sans-serif;color:#7a5a3a}'+
+  '#bookBody .amem .amemLetter{margin-top:10px;overflow:visible;padding:2px 4px 4px}'+
+  '#bookBody .amem .amemLetter .lp{margin:0}'+
+  '#bookBody .amem .amemLetter .lp .en{display:block;font:600 13px Fredoka,Georgia,serif;color:#4a2a10;line-height:1.45;margin:0}'+
+  '#bookBody .amem .amemLetter .lp .zh{display:block;font:400 12px "Noto Sans SC",sans-serif;color:#6a4a28;line-height:1.5;margin:.15em 0 .7em}'+
+  '#bookBody .amem .amemLetter .lp.emo .en,#bookBody .amem .amemLetter .lp.emo .zh{font-weight:700;color:#2a1808}'+
+  '#bookBody .amem.locked{background:#efe4cc;border-color:#cbb894}'+
+  '#bookBody .amem.locked .amemLock{margin:16px 8px;text-align:center;color:#7a5a3a}'+
+  '#bookBody .amem.locked .amemLock .ico{font-size:36px;line-height:1;margin-bottom:6px}'+
+  '#bookBody .amem.locked .amemLock .en{display:block;font:700 13px Fredoka,sans-serif}'+
+  '#bookBody .amem.locked .amemLock .zh{display:block;font:500 12px "Noto Sans SC",sans-serif;margin-top:2px}';
+ document.head.appendChild(st);
+
+ const NAMES={
+  1:['Maple Ridge Farm','枫树岭农场'],
+  2:['Stanley Park','温哥华斯坦利公园'],
+  3:['Whistler Mountain','惠斯勒雪山'],
+  4:['Beijing','北京'],
+  5:['Shanghai','上海'],
+  6:['Hong Kong','香港']
+ };
+ const PHOTO={
+  1:'finish_l1_farmhouse_home',
+  3:'finish_summit_lodge',
+  4:'finish_l4_bridge_arch',
+  5:'finish_l5_xintiandi_door',
+  6:'finish_l6_peak_terrace'
+ };
+ const PHOTO_FILE={
+  finish_l5_xintiandi_door:'assets/tex/finish_l5_xintiandi_door.111ad0ed.webp',
+  finish_l6_peak_terrace:'assets/tex/finish_l6_peak_terrace.9280bc5d.webp'
+ };
+ function albumEnsureTex(){
+  try{
+   if(typeof TEX==='undefined')return;
+   Object.keys(PHOTO_FILE).forEach(function(k){if(!TEX[k])TEX[k]=PHOTO_FILE[k];});
+  }catch(e){}
+ }
+ function albumPhotoUrl(lv){
+  const k=PHOTO[lv];if(!k)return '';
+  try{if(typeof TEX!=='undefined'&&TEX[k])return TEX[k];}catch(e){}
+  return PHOTO_FILE[k]||'';
+ }
+ const FB={
+  1:[
+   ['Dear Flora,','亲爱的 Flora：'],
+   ['Congratulations, the Harvest Festival can begin!','恭喜你，丰收节可以开场啦！'],
+   ['I still remember watching you run through the corn maze, your long hair flying, never once looking back.','你在玉米迷宫里奔跑的样子，爸爸一直记在心里：长发在风里飘，你一次也没有回头，就那么勇敢地往前跑。'],
+   ['I thought: one day you\'ll walk your own path. There will be forks, wrong turns, long ways around. Don\'t be afraid. Even the wrong path can show you something beautiful, and you\'ll still find your way.','那时候爸爸就想，这条路，以后你会自己走。会有岔路，会走错，会绕远。可是别怕，走错了的路也能带你看到别的风景，就像游戏里那样，绕一圈，还是能到。'],
+   ['<b>No matter how far you run, whenever you look back, Dad will always be right here.</b>','<b>不管你跑得多远，回头的时候，爸爸一直都在这里。</b>'],
+   ['Love, Dad','爱你的爸爸'],
+   ['P.S. CAPYBARA!','P.S. CAPYBARA!']
+  ],
+  1.5:[
+   ['Dear {name},','亲爱的 {name}：'],
+   ['You did it! The Harvest Festival can begin, all thanks to you.','你做到了！丰收节能开场，全靠你。'],
+   ['Today you ran through a whole farm, solved every puzzle, and never gave up, even when the path went the long way round.','今天你跑遍了整个农场，解开了每一道难题，就算路绕了远，你也一次都没有放弃。'],
+   ['Life has corn mazes too. Some turns will be wrong, some roads will be long. But every step teaches you something, and you always find your way.','生活里也有玉米迷宫，有时会转错弯，有时路会很长。可是每一步都会让你学到点什么，你总能找到出口。'],
+   ['<b>However far you go, we\'re proud of you, and we\'ll always be cheering you on.</b>','<b>不管你走多远，我们都为你骄傲，也会一直为你加油。</b>'],
+   ['Love, Mom & Dad','爱你的爸爸妈妈'],
+   ['P.S. CAPYBARA!','P.S. CAPYBARA!']
+  ],
+  2:[
+   ['Dear {name},','亲爱的{name}:'],
+   ['You did it! You rode through Halloween night and kept Bara safe all the way home.','你做到了！你骑过整个万圣夜，一路护着巴拉平安到家。'],
+   ['Tonight you faced the dark paths, solved every puzzle, and never gave up—even when the chase got close.','今晚你闯过漆黑小路，解开每一道难题，就算追兵逼近，也一次都没有放弃。']
+  ],
+  3:[
+   ['Dear {name},','亲爱的 {name}：'],
+   ['Merry Christmas! You made it all the way to the top of Whistler Mountain, and Bara is safe and warm in the lodge.','圣诞快乐！你一路滑上了惠斯勒山顶，Bara 也平平安安进了木屋，暖暖和和的。'],
+   ['The snow was fast, the caves were low, and the big black bear kept coming. But you ducked when you had to, kept your balance, and never left the trail.','雪道那么快，山洞那么低，大黑熊一直在后面追。可是该蹲下的时候你就蹲下，不慌也不乱，一直没有离开那条路。'],
+   ['Climbing a mountain is a lot like growing up. Some parts are steep and cold, and sometimes you have to make yourself small to get through. That\'s not giving up. That\'s being brave in a smart way.','爬山很像长大。有的路又陡又冷，有时候还得把自己放低一点才能过去。那不是认输，那是聪明的勇敢。'],
+   ['Dad is proud of you, not because you got to the top fast, but because you kept going, brave and kind, and took care of your friend the whole way.','爸爸为你骄傲，不是因为你登顶有多快，而是因为你一直往前走，又勇敢又善良，一路照顾着你的朋友。'],
+   ['<b>Whatever mountain you climb next, Dad will be waiting at the top with a warm cup of cocoa.</b>','<b>不管你下次爬哪座山，爸爸都会在山顶等你，手里端着一杯热可可。</b>'],
+   ['Love, Dad','爱你的爸爸'],
+   ['P.S. CAPYBARA!','']
+  ],
+  4:[
+   ['Dear {name},','亲爱的 {name}：'],
+   ['Happy Chinese New Year! You rode all the way from the old hutongs to the Summer Palace, and Bara never fell out of the basket.','过年好！你骑着三轮车从老胡同一路骑到了颐和园，Bara 在车斗里一次都没掉下来。'],
+   ['The hutongs were narrow, the street was busy, and the patrol grandpa kept chasing you. You stayed calm, ducked under the poles, and kept pedaling.','胡同那么窄，长安街那么热闹，城管大爷一直在后面追。可你不慌，该蹲就蹲，一直蹬着往前骑。'],
+   ['And in the end, he was only bringing back the red envelope you dropped. Sometimes the people chasing us are just trying to help.','结果大爷追了一路，只是想把你掉的红包还给你。有时候在后面追我们的人，其实是想帮我们。'],
+   ['Beijing is where Dad\'s story began. Every hutong you rode through has a little piece of our family in it.','北京是爸爸故事开始的地方。你骑过的每一条胡同里，都有我们家的一点点。'],
+   ['Dad is proud of you, not because you rode fast, but because you were brave, kind, and always took care of your friend.','爸爸为你骄傲，不是因为你骑得快，而是因为你又勇敢又善良，一直照顾着你的朋友。'],
+   ['<b>Wherever you go in the world, Dad will always be the warm light waiting for you at home.</b>','<b>不管你以后走到世界哪里，爸爸都是家里那盏等你的灯。</b>'],
+   ['Love, Dad','爱你的爸爸'],
+   ['P.S. CAPYBARA!','']
+  ],
+  5:[
+   ['Dear {name},','亲爱的 {name}：'],
+   ['Happy Dragon Boat Festival! You rode your e-bike all the way from Lujiazui, along the Bund, down Huaihai Road, and into Xintiandi — and Bara stayed safe in the basket the whole time.','端午安康！你骑着电动车从陆家嘴一路骑到外滩，再转入淮海路，进了新天地，Bara 在车篮里一次都没掉下来。'],
+   ['The streets were busy, the buses were long, and a Shanghai grandma kept calling after you to slow down. You stayed calm, ducked under the plane trees, and kept going.','街上那么热闹，公交车那么长，阿婆一直在后面喊你慢点。可你不慌，该蹲就蹲，一直往前骑。'],
+   ['And in the end, she only wanted to make sure you were safe, and to hand you a warm zongzi.','原来她追了一路，只是担心你骑得太快，再递给你一只热粽子。'],
+   ['Dad is proud of you, not because you rode fast, but because you were brave, kind, and always took care of your friend.','爸爸为你骄傲，不是因为你骑得快，而是因为你又勇敢又善良，一直照顾着你的朋友。'],
+   ['<b>Wherever you go in the world, Dad will always be the warm light waiting for you at home.</b>','<b>不管你以后走到世界哪里，爸爸都是家里那盏等你的灯。</b>'],
+   ['Love, Dad','爱你的爸爸'],
+   ['P.S. CAPYBARA!','']
+  ],
+  6:[
+   ['Dear {name},','亲爱的 {name}：'],
+   ['Happy Mid-Autumn Festival! You skated all the way from Central, along Victoria Harbour, and up to the Peak — and Bara stayed safe in your backpack the whole time.','中秋快乐！你从中环一路滑到维多利亚港，再上了太平山，Bara 在背包里一次都没掉下来。'],
+   ['The trams were busy, the streets were steep, and the officer kept calling after you. You stayed calm, ducked under the lanterns, and kept going.','叮叮车那么密，路那么陡，警察叔叔一直在后面喊你。可你不慌，该蹲就蹲，一直往前滑。'],
+   ['And in the end, he only wanted to share a mooncake, and to watch the moon with you.','原来他追了一路，只是想分你一块月饼，再一起看月亮。'],
+   ['Dad is proud of you, not because you skated fast, but because you were brave, kind, and always took care of your friend.','爸爸为你骄傲，不是因为你滑得快，而是因为你又勇敢又善良，一直照顾着你的朋友。'],
+   ['<b>Wherever you go in the world, Dad will always be the warm light waiting for you at home.</b>','<b>不管你以后走到世界哪里，爸爸都是家里那盏等你的灯。</b>'],
+   ['Love, Dad','爱你的爸爸'],
+   ['P.S. CAPYBARA!','']
+  ]
+ };
+ function albumLetterPairs(lv){
+  try{
+   if(lv===6&&typeof L6_LETTER!=='undefined')return L6_LETTER.map(function(p){return p.slice();});
+   if(lv===5&&typeof L5_LETTER!=='undefined')return L5_LETTER.map(function(p){return p.slice();});
+   if(lv===4&&typeof L4_LETTER!=='undefined')return L4_LETTER.map(function(p){return p.slice();});
+  }catch(e){}
+  if(lv===1){
+   try{
+    const flora=/^flora$/i.test(String(HERO).trim())&&typeof heroG==='function'&&heroG()==='girl';
+    return (flora?FB[1]:FB[1.5]).map(function(p){return p.slice();});
+   }catch(e){return FB[1].map(function(p){return p.slice();});}
+  }
+  return (FB[lv]||[]).map(function(p){return p.slice();});
+ }
+ function albumCleared(lv){
+  try{
+   const c=store.get('cleared',{})||{};
+   if(c[lv]||c[String(lv)])return true;
+   const u=store.get('levels',{1:1})||{};
+   if(lv>=1&&lv<=5&&(u[lv+1]||u[String(lv+1)]))return true;
+  }catch(e){}
+  return false;
+ }
+ function albumMark(lv){
+  try{
+   const c=store.get('cleared',{})||{};
+   c[lv]=1;store.set('cleared',c);
+  }catch(e){}
+ }
+ function albumEsc(s){return String(s==null?'':s);}
+ function albumLetterHTML(lv){
+  const pairs=albumLetterPairs(lv);
+  const nfn=typeof N==='function'?N:albumEsc;
+  const zfn=typeof NZ==='function'?NZ:albumEsc;
+  return pairs.map(function(p){
+   const en=p[0]||'',zh=p[1]||'';
+   return '<div class="lp'+(/<b>/i.test(en)?' emo':'')+'"><div class="en">'+nfn(en)+'</div><div class="zh">'+zfn(zh)+'</div></div>';
+  }).join('');
+ }
+ function albumPageHTML(lv){
+  const nm=NAMES[lv]||['Level '+lv,'第'+lv+'关'];
+  const title='<div class="amemTitle"><span class="en">Level '+lv+' · '+nm[0]+'</span><span class="zh">第'+lv+'关 · '+nm[1]+'</span></div>';
+  if(!albumCleared(lv)){
+   return '<div class="amem locked" data-lv="'+lv+'">'+title+
+    '<div class="amemLock"><div class="ico">🔒</div>'+
+    '<span class="en">Clear this level to unlock the photo and Dad\'s letter</span>'+
+    '<span class="zh">通关后解锁通关照片和爸爸的信</span></div></div>';
+  }
+  const url=albumPhotoUrl(lv);
+  let photo;
+  if(url){
+   photo='<div class="amemPhoto"><img src="'+url+'" alt="'+nm[0]+' clear photo"></div>';
+  }else{
+   photo='<div class="amemPhoto miss"><span class="en">Clear photo pending</span><span class="zh">通关照片待补</span></div>';
+  }
+  return '<div class="amem open" data-lv="'+lv+'">'+title+photo+
+   '<div class="amemLetter">'+albumLetterHTML(lv)+'</div></div>';
+ }
+ function albumMount(){
+  try{
+   albumEnsureTex();
+   const body=document.getElementById('bookBody');if(!body)return;
+   const book=document.getElementById('book');
+   if(book&&book.classList.contains('p40cL4'))return;/* L4 clear-page collection stays L4 cards only */
+   if(body.querySelector('.amemGrid'))return;
+   const html='<h3 class="bi bk bkh amemHead"><span class="en">Clear commemorations <span class="small">photos &amp; letters</span></span><span class="zh">通关纪念（照片和信）</span></h3>'+
+    '<div class="amemGrid">'+[1,2,3,4,5,6].map(albumPageHTML).join('')+'</div>';
+   body.insertAdjacentHTML('afterbegin',html);
+  }catch(e){console.warn('[album mem]',e);}
+ }
+ try{
+  const _sb=showBook;
+  showBook=function(){
+   const r=_sb.apply(this,arguments);
+   try{albumMount();}catch(e){}
+   return r;
+  };
+ }catch(e){}
+ try{
+  const _fn=finish;
+  finish=function(){
+   const r=_fn.apply(this,arguments);
+   try{
+    const lv=(typeof curLevel==='function'?curLevel():((S&&S.level)|0))|0;
+    if(lv>=1&&lv<=6)albumMark(lv);
+   }catch(e){}
+   return r;
+  };
+ }catch(e){}
+ window.__ALBUM={cleared:albumCleared,mark:albumMark,photo:albumPhotoUrl,letter:albumLetterPairs,mount:albumMount};
 })();
 
 </script></body></html>
