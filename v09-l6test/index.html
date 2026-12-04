@@ -6556,23 +6556,29 @@ function l5HoldOpening(){
   const el=document.getElementById('sub');
   const t=(el&&(el.innerText||el.textContent)||'');
   const on=el&&el.style.display!=='none';
-  if(on&&/e-bike|车篮|电动车/i.test(t))return;
+  if(on&&/e-bike|车篮|电动车/i.test(t)){try{clearTimeout(sub.t);}catch(e){}return;}
   const ms=Math.max(300,Math.round((need-(S.runT||0))*1000));
-  sub(bi(L3_INTRO.en,L3_INTRO.zh),ms);
+  sub(bi(L3_INTRO.en,L3_INTRO.zh),ms);try{clearTimeout(sub.t);}catch(e){}
  }catch(e){}
 }
 function l5HoldGreeting(){
- /* Keep Slow down, kid! / 小囡，慢点骑！ for GREET_S of runT; restore if a hint or wall-clock timeout hid it. Do not replay the call sfx. */
+ /* Keep Slow down, kid! / 小囡，慢点骑！ for GREET_S of runT; restore if a hint or wall-clock timeout hid it. Do not replay the call sfx.
+    v0.3 创意张 12-04b: do not let sub()'s wall-clock timeout hide #sub during the hold; hide only when runT reaches the end. */
  if(!isL5()||!S||S.mode!=='run'||!L5._doorSaid)return;
  const until=L5._greetUntilRunT||0;
- if((S.runT||0)>=until)return;
+ const el=document.getElementById('sub');
+ if((S.runT||0)>=until){
+  try{const t=(el&&(el.innerText||el.textContent)||'');if(el&&el.style.display!=='none'&&/慢点骑|Slow down, kid/i.test(t))el.style.display='none';clearTimeout(sub.t);}catch(e){}
+  return;
+ }
  try{
-  const el=document.getElementById('sub');
   const t=(el&&(el.innerText||el.textContent)||'');
   const on=el&&el.style.display!=='none';
-  if(on&&/慢点骑|Slow down, kid/i.test(t))return;
-  const ms=Math.max(300,Math.round((until-(S.runT||0))*1000));
-  sub(bi('Slow down, kid!','小囡，慢点骑！'),ms);
+  if(!(on&&/慢点骑|Slow down, kid/i.test(t))){
+   const ms=Math.max(300,Math.round((until-(S.runT||0))*1000));
+   sub(bi('Slow down, kid!','小囡，慢点骑！'),ms);
+  }
+  try{clearTimeout(sub.t);}catch(e){}
  }catch(e){}
 }
 
@@ -7563,22 +7569,28 @@ function l6HoldOpening(){
   const el=document.getElementById('sub');
   const t=(el&&(el.innerText||el.textContent)||'');
   const on=el&&el.style.display!=='none';
-  if(on&&/Mid-Autumn|中秋滑去|Bara safe/i.test(t))return;
+  if(on&&/Mid-Autumn|中秋滑去|Bara safe/i.test(t)){try{clearTimeout(sub.t);}catch(e){}return;}
   const ms=Math.max(300,Math.round((need-(S.runT||0))*1000));
-  sub(bi(L6_INTRO.en,L6_INTRO.zh),ms);
+  sub(bi(L6_INTRO.en,L6_INTRO.zh),ms);try{clearTimeout(sub.t);}catch(e){}
  }catch(e){}
 }
 function l6HoldGreeting(){
+ /* v0.3 创意张 12-04b: do not let sub()'s wall-clock timeout hide #sub during the hold; hide only when runT reaches the end. */
  if(!isL6()||!S||S.mode!=='run'||!L6._doorSaid)return;
  const until=L6._greetUntilRunT||0;
- if((S.runT||0)>=until)return;
+ const el=document.getElementById('sub');
+ if((S.runT||0)>=until){
+  try{const t=(el&&(el.innerText||el.textContent)||'');if(el&&el.style.display!=='none'&&/细路，慢点滑|Slow down, kid/i.test(t))el.style.display='none';clearTimeout(sub.t);}catch(e){}
+  return;
+ }
  try{
-  const el=document.getElementById('sub');
   const t=(el&&(el.innerText||el.textContent)||'');
   const on=el&&el.style.display!=='none';
-  if(on&&/细路，慢点滑|Slow down, kid/i.test(t))return;
-  const ms=Math.max(300,Math.round((until-(S.runT||0))*1000));
-  sub(bi(L6_GREET.en,L6_GREET.zh),ms);
+  if(!(on&&/细路，慢点滑|Slow down, kid/i.test(t))){
+   const ms=Math.max(300,Math.round((until-(S.runT||0))*1000));
+   sub(bi(L6_GREET.en,L6_GREET.zh),ms);
+  }
+  try{clearTimeout(sub.t);}catch(e){}
  }catch(e){}
 }
 
@@ -8484,5 +8496,15 @@ function l6FinishCutscene(done){
  }catch(e){}
  window.__ALBUM={cleared:albumCleared,mark:albumMark,photo:albumPhotoUrl,letter:albumLetterPairs,mount:albumMount};
 })();
+
+/* v0.3 创意张 12-04b: exact-L5/L6 opening+greeting own #sub.
+   Drop every other line BEFORE any sub() side effect / clearTimeout / display change (outermost wrapper).
+   After an allowed opening/greeting sub(), cancel the wall-clock hide so a slow rAF cannot blink the held line. */
+(function(){try{
+ const _sbG=sub;
+ function _greetLv(){try{if(!(S&&S.mode==='run'))return 0;if(typeof isL6==='function'&&isL6())return (typeof l6GreetBusy==='function'&&l6GreetBusy())?6:0;if(typeof isL5==='function'&&isL5())return (typeof l5GreetBusy==='function'&&l5GreetBusy())?5:0;}catch(e){}return 0;}
+ function _greetOk(t,lv){const s=String(t==null?'':t);if(lv===5)return /Now we're in Shanghai|我们来到中国上海|Whistler snow trail|惠斯勒雪道|Ride the tricycle|骑上三轮车|Slow down, kid|小囡，慢点骑/.test(s);if(lv===6)return /Hong Kong, China, here we come|我们来到中国香港|Slow down, kid|细路，慢点滑|Mid-Autumn|中秋滑去/.test(s);return false;}
+ sub=function(t,ms,opt){try{const lv=_greetLv();if(lv){if(!_greetOk(t,lv)){(window.__OPENDROP||(window.__OPENDROP=[])).push([+(S.runT||0).toFixed(2),String(t).replace(/[\x01\x02]/g,'|').slice(0,48)]);return;}const r=_sbG.apply(this,arguments);try{clearTimeout(sub.t);}catch(e){}return r;}}catch(e){}return _sbG.apply(this,arguments);};
+}catch(e){console.warn('[L5/L6] 12-04b greet guard',e);}})();
 
 </script></body></html>
