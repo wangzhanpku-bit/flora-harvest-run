@@ -7006,16 +7006,17 @@ function l5GrandmaGive(done){
 };}
 
 
-function l5FixClearCopy(){try{if(!(typeof isL5==='function'&&isL5())||(typeof isL6==='function'&&isL6()))return;
+function l5FixClearCopy(){if(window.__L5CLR)return;window.__L5CLR=1;try{if(!(typeof isL5==='function'&&isL5())||(typeof isL6==='function'&&isL6()))return;
  const te=document.getElementById('endTitleEn'),tz=document.getElementById('endTitleZh');
- if(te)te.textContent=N('Happy Dragon Boat Festival!');if(tz)tz.textContent=NZ('端午安康！');
- const rec=document.getElementById('recImg');const u=(typeof TEX!=='undefined'&&TEX.ui_l5_record_badge);if(rec&&u)rec.src=u;window.__L5BADGE='ui_l5_record_badge';
+ const enT=N('Happy Dragon Boat Festival!'),zhT=NZ('端午安康！');
+ if(te&&te.textContent!==enT)te.textContent=enT;if(tz&&tz.textContent!==zhT)tz.textContent=zhT;
+ const rec=document.getElementById('recImg');const u=(typeof TEX!=='undefined'&&TEX.ui_l5_record_badge);if(rec&&u&&rec.getAttribute('src')!==u)rec.src=u;window.__L5BADGE='ui_l5_record_badge';
  const c=(typeof L5_CARDS!=='undefined'&&L5_CARDS.find(x=>x.tier==='normal'))||(L5_CARDS&&L5_CARDS[0]);
  const en=c&&c.name_en?c.name_en:'Lujiazui',zh=c&&c.name_zh?c.name_zh:'陆家嘴';
  const tg=document.getElementById('targets');if(tg&&tg.innerHTML){let h=tg.innerHTML;
   h=h.replace(/✅ Finish the level → Hutong Tricycle card/g,'✅ Finish the level → '+en+' card').replace(/✅ 跑完全关 → 胡同三轮车?卡/g,'✅ 跑完全关 → '+zh+'卡').replace(/✅ Finished — Bara card/g,'✅ Finish the level → '+en+' card').replace(/✅ 跑完全程——Bara 卡片/g,'✅ 跑完全关 → '+zh+'卡');
   if(h!==tg.innerHTML)tg.innerHTML=h;}
-}catch(e){}}
+}catch(e){}finally{window.__L5CLR=0;}}
 {const _fx=typeof p39FixClearDOM==='function'?p39FixClearDOM:null;
  if(_fx)p39FixClearDOM=function(){const r=_fx.apply(this,arguments);try{l5FixClearCopy();}catch(e){}return r;};}
 {const _re5=typeof revealEnd==='function'?revealEnd:null;
@@ -7889,16 +7890,17 @@ function l6AskFinal(o,q){
 
 {const _acl=activeCardList;activeCardList=function(){try{if(isL6())return (L6_CARDS&&L6_CARDS.length)?L6_CARDS:[];}catch(e){}return _acl.apply(this,arguments);};};
 
-function l6FixClearCopy(){try{if(!(typeof isL6==='function'&&isL6()))return;
+function l6FixClearCopy(){if(window.__L6CLR)return;window.__L6CLR=1;try{if(!(typeof isL6==='function'&&isL6()))return;
  const te=document.getElementById('endTitleEn'),tz=document.getElementById('endTitleZh');
- if(te)te.textContent=N('Happy Mid-Autumn Festival!');if(tz)tz.textContent=NZ('中秋快乐！');
- const rec=document.getElementById('recImg');const u=(typeof TEX!=='undefined'&&TEX.ui_l6_record_badge);if(rec&&u)rec.src=u;window.__L6BADGE=u?'ui_l6_record_badge':'';
+ const enT=N('Happy Mid-Autumn Festival!'),zhT=NZ('中秋快乐！');
+ if(te&&te.textContent!==enT)te.textContent=enT;if(tz&&tz.textContent!==zhT)tz.textContent=zhT;
+ const rec=document.getElementById('recImg');const u=(typeof TEX!=='undefined'&&TEX.ui_l6_record_badge);if(rec&&u&&rec.getAttribute('src')!==u)rec.src=u;window.__L6BADGE=u?'ui_l6_record_badge':'';
  const c=(typeof L6_CARDS!=='undefined'&&L6_CARDS.find(x=>x.tier==='normal'))||(L6_CARDS&&L6_CARDS[0]);
  const en=c&&c.name_en?c.name_en:'Central',zh=c&&c.name_zh?c.name_zh:'中环';
  const tg=document.getElementById('targets');if(tg&&tg.innerHTML){let h=tg.innerHTML;
   h=h.replace(/✅ Finish the level → Hutong Tricycle card/g,'✅ Finish the level → '+en+' card').replace(/✅ 跑完全关 → 胡同三轮车?卡/g,'✅ 跑完全关 → '+zh+'卡').replace(/✅ Finished — Bara card/g,'✅ Finish the level → '+en+' card').replace(/✅ 跑完全程——Bara 卡片/g,'✅ 跑完全关 → '+zh+'卡').replace(/✅ Finish the level → Lujiazui card/g,'✅ Finish the level → '+en+' card').replace(/✅ 跑完全关 → 陆家嘴卡/g,'✅ 跑完全关 → '+zh+'卡');
   if(h!==tg.innerHTML)tg.innerHTML=h;}
-}catch(e){}}
+}catch(e){}finally{window.__L6CLR=0;}}
 {const _fx6=typeof p39FixClearDOM==='function'?p39FixClearDOM:null;
  if(_fx6)p39FixClearDOM=function(){const r=_fx6.apply(this,arguments);try{l6FixClearCopy();}catch(e){}return r;};}
 {const _re6=typeof revealEnd==='function'?revealEnd:null;
